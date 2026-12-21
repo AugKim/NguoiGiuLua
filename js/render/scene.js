@@ -42,9 +42,9 @@ function paintBg(quiet){
   hazObjs=hazards.map(h=>{const o=h.kind==='lion'?makeLion():h.kind==='wave'?makeWave():makeSoldier();o.traverse(m=>{if(m.isMesh)m.castShadow=true});scene.add(o);return o});
   if(!heroO){heroO=makeHero();applyLanternShadow()}scene.add(heroO.g);scene.add(heroO.ghost);
   altarL=new THREE.PointLight('#ff8a30',0,7,2);gateL=new THREE.PointLight('#ffd870',0,8,2);if(Q.extraShadow)for(const L of[altarL,gateL]){L.castShadow=false;L.shadow.mapSize.set(512,512);L.shadow.bias=-.004;L.shadow.camera.far=8}scene.add(altarL);scene.add(gateL);
-  starL=null;if(c.star){const s=glowSprite('#fff8c8',7,1);s.material.fog=false;s.position.set(14.5,11,1.5);scene.add(s);const s2=emojiSprite('⭐',1.6);s2.material.fog=false;s2.position.copy(s.position);scene.add(s2);starL=new THREE.PointLight('#fff0c0',1.4,12,2);starL.position.set(14.5,4.5,5.5);scene.add(starL)}
+  starL=null;if(c.star){const sm=ents.find(e=>e.kind==='marker'&&e.ch===c.starOver),sx=sm?sm.x/TILE:COLS/2,sz=sm?sm.y/TILE:ROWS/2;const s=glowSprite('#fff8c8',7,1);s.material.fog=false;s.position.set(sx,11,sz-4);scene.add(s);const s2=emojiSprite('⭐',1.6);s2.material.fog=false;s2.position.copy(s.position);scene.add(s2);starL=new THREE.PointLight('#fff0c0',1.4,12,2);starL.position.set(sx,4.5,sz);scene.add(starL)}
   fx=makeFX(cfg);
-  mini=mk(COLS*5,ROWS*5);const m=mini.getContext('2d');
-  for(let r=0;r<ROWS;r++)for(let cc=0;cc<COLS;cc++){const t=grid[r][cc];m.fillStyle=t==='#'?'#081014':t==='~'?(th==='city'?'#3b98c4':'#1d5584'):t==='='?'#7a5232':pathSet.has(r+','+cc)?cfg.path[0]:cfg.ground[0];m.fillRect(cc*5,r*5,5,5)}
+  mini=mk(COLS*MS,ROWS*MS);const m=mini.getContext('2d');
+  for(let r=0;r<ROWS;r++)for(let cc=0;cc<COLS;cc++){const t=grid[r][cc];m.fillStyle=t==='#'?'#081014':t==='~'?(th==='city'?'#3b98c4':'#1d5584'):t==='='?'#7a5232':pathSet.has(r+','+cc)?cfg.path[0]:cfg.ground[0];m.fillRect(cc*MS,r*MS,MS,MS)}
   camT.set(player.x/TILE,CAM.height,player.y/TILE);if(!quiet){camFaceCenter();camCur=camDist}lastP={x:player.x,y:player.y};if(!quiet){banner=210;fade=1}
 }

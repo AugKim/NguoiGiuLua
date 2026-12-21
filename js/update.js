@@ -1,7 +1,9 @@
 'use strict';
+let safeTick=0;
 /* ================= CẬP NHẬT ================= */
 function update(dt){
   T+=dt;if(flash>0)flash-=dt;if(paused())return;
+  if(warp){stepWarp(dt);return}
   /* W/S tiến lùi, A/D bước ngang — tính theo hướng máy quay đang nhìn */
   let fw=0,st=0;
   if(keys.ArrowUp||keys.KeyW)fw++;if(keys.ArrowDown||keys.KeyS)fw--;if(keys.KeyA)st--;if(keys.KeyD)st++;
@@ -13,15 +15,20 @@ function update(dt){
   for(const e of ents.slice()){if(!['orb','item','scroll'].includes(e.kind))continue;if(Math.hypot(e.x-player.x,e.y-player.y)<24)pickup(e)}
   // chướng ngại
   if(hitCool>0)hitCool-=dt;
+  if(hazards.length&&(safeTick+=dt)>=15&&!(safeTick=0)&&hazards.every(z=>Math.hypot(z.x-player.x,z.y-player.y)>130)){const l=safeTrail[safeTrail.length-1];if(!l||Math.hypot(l.x-player.x,l.y-player.y)>30){safeTrail.push({x:player.x,y:player.y});if(safeTrail.length>40)safeTrail.shift()}}
   for(const h of hazards){const sp=(h.kind==='wave'?1.7:1.25)*dt,nx=h.x+h.vx*sp,edge=nx+h.vx*15;
     if(tileAt(edge,h.y)!==h.base)h.vx*=-1;else h.x=nx;
     if(hitCool<=0&&Math.hypot(h.x-player.x,h.y-player.y)<25)hurt(h)}
   // mục tiêu gần nhất
+  checkGateAuto();if(warp)return;
   focus=null;let best=60;for(const e of ents){if(!['npc','station','marker','altar','gate'].includes(e.kind))continue;const d=Math.hypot(e.x-player.x,e.y-player.y);if(d<best){best=d;focus=e}}
 }
 function hurt(h){
-  hitCool=70;flash=20;S.light=Math.max(15,S.light-6);player.x=start.x;player.y=start.y;keys={};
-  toast({lion:'🦁 Sư tử gầm lên! Con lùi về lối vào hang. Ngọn đèn yếu đi một chút.',wave:'🌊 Một con sóng lớn đánh dạt con về bờ! Ngọn đèn yếu đi một chút.',soldier:'⚔️ Lính Philitinh chặn đường! Hãy can đảm thử lại.'}[h.kind]);tone(160,.25);save();updateUI();
+  hitCool=70;flash=20;S.light=Math.max(15,S.light-6);keys={};
+  /* lùi về chỗ an toàn gần nhất đã đi qua (không phải về tận điểm xuất phát) */
+  let back=start;for(let i=safeTrail.length-1;i>=0;i--){const p=safeTrail[i];if(hazards.every(z=>Math.hypot(z.x-p.x,z.y-p.y)>130)){back=p;break}}
+  player.x=back.x;player.y=back.y;
+  toast({lion:'🦁 Sư tử gầm lên! Con lùi lại mấy bước. Ngọn đèn yếu đi một chút.',wave:'🌊 Một con sóng lớn đánh dạt con lùi lại! Ngọn đèn yếu đi một chút.',soldier:'⚔️ Lính Philitinh chặn đường! Hãy lùi lại và can đảm thử lần nữa.'}[h.kind]);tone(160,.25);save();updateUI();
 }
 function pickup(e){
   const st=ST(),c=C();st.taken[e.k]=true;ents.splice(ents.indexOf(e),1);

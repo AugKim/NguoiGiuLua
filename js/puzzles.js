@@ -12,8 +12,9 @@ function talk(){
   const c=C(),st=ST(),n=c.npc;
   if(!st.talked){let i=0;const step=()=>{openModal(`<div class="say"><div class="face">${n.face}</div><div><div class="who">${n.name}</div><p>${n.lines[i]}</p></div></div><div class="row"><button class="primary" id="nx">${i<n.lines.length-1?'Tiếp ▸':'Con hiểu rồi'}</button></div>`);
     overlay.querySelector('#nx').onclick=()=>{i++;if(i<n.lines.length)step();else{st.talked=true;save();updateUI();closeModal()}}};step();return}
-  const open=Object.entries(c.puzzles).filter(([k])=>!st.solved[k]);
-  let tips=open.map(([k,p])=>`<li><b>${p.title}:</b> ${p.hint}</li>`).join('');
+  const open=openStations(),few=open.slice(0,5);
+  let tips=few.map(([k,p])=>`<li><b>${TYPE[p.type][0]} ${p.title}:</b> ${p.hint}</li>`).join('');
+  if(open.length>few.length)tips+=`<li class="more">… và ${open.length-few.length} nhiệm vụ khác. Ta chỉ nói về những dấu ✦ gần con nhất — hãy đi tiếp rồi quay lại hỏi ta.</li>`;
   if(!S.frags[S.chapter])tips+=`<li><b>Mảnh cuộn sách:</b> ${c.scrollHint}</li>`;
   const body=tips?`<p>Con cần gợi ý à? Đây là điều ta biết:</p><ul>${tips}</ul>`:(S.flames[S.chapter]?'<p>Ngọn lửa đã cháy sáng. Cổng đã mở — hãy tiếp tục hành trình!</p>':'<p>Con đã làm xong mọi việc. Hãy đến bàn thờ 🔥 để thắp ngọn lửa chân lý.</p>');
   openModal(`<div class="say"><div class="face">${n.face}</div><div><div class="who">${n.name}</div>${body}</div></div><div class="row"><button class="primary" data-close>Cảm ơn</button></div>`);
@@ -77,18 +78,25 @@ function chooseMarker(f){
   if(f.ch===p.correct){right(f.pk,p,`<p>Con đã tìm thấy: <b>${t[1]} ${t[0]}</b></p>`)}
   else{st.tried[f.pk+f.ch]=true;S.light=Math.max(15,S.light-12);S.stats.wrong++;flash=14;save();updateUI();tone(170,.25);toast(`Chưa phải ${t[0]}. Ngọn đèn yếu đi một chút — hãy tìm nơi khác!`)}
 }
-function missingList(){const c=C(),st=ST();const m=Object.entries(c.puzzles).filter(([k])=>!st.solved[k]).map(([,p])=>`${TYPE[p.type][0]} ${p.title}`);if(!S.frags[S.chapter])m.push('📜 Tìm mảnh cuộn sách');return m}
+/* các nhiệm vụ chưa xong, xếp theo khoảng cách từ người chơi đến trạm ✦ */
+function openStations(){const c=C(),st=ST(),pos={};for(const e of ents)if(e.kind==='station')pos[e.key]=Math.hypot(e.x-player.x,e.y-player.y);
+  return Object.entries(c.puzzles).filter(([k])=>!st.solved[k]).sort((a,b)=>(pos[a[0]]??1e9)-(pos[b[0]]??1e9))}
+function missingList(){const m=openStations().map(([,p])=>`${TYPE[p.type][0]} ${p.title}`);if(!S.frags[S.chapter])m.push('📜 Tìm mảnh cuộn sách');return m}
 function altar(){
   const c=C();if(S.flames[S.chapter])return toast('🔥 Ngọn lửa chân lý đang cháy sáng nơi đây.');
   const m=missingList();
-  if(m.length)return openModal(`<div class="eyebrow">Bàn thờ ngọn lửa</div><h2>Chưa thể thắp lửa</h2><p>Con cần hoàn thành thêm:</p><ul>${m.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><button class="primary" data-close>Con đi tiếp</button></div>`);
+  if(m.length)return openModal(`<div class="eyebrow">Bàn thờ ngọn lửa</div><h2>Chưa thể thắp lửa</h2><p>Con cần hoàn thành thêm <b>${m.length}</b> việc nữa:</p><ul>${m.slice(0,8).map(x=>`<li>${x}</li>`).join('')}${m.length>8?`<li>… và ${m.length-8} việc khác (xem bản đồ nhỏ: các dấu vàng nhấp nháy)</li>`:''}</ul><div class="row"><button class="primary" data-close>Con đi tiếp</button></div>`);
   S.flames[S.chapter]=true;S.light=Math.min(100,S.light+15);save();updateUI();[520,660,780,1040].forEach((f,i)=>setTimeout(()=>tone(f,.25),i*130));
   openModal(`<div class="eyebrow">🔥 Ngọn lửa chân lý ${flamesCount()} / 7</div><h2>${c.name} bừng sáng!</h2><p>Con đã giải hết các câu đố của ${c.book}. Bóng tối lùi xa, cổng phía trước đã mở.</p><p class="verse">“… ${VERSE[S.chapter]} …”</p><div class="row"><button class="primary" data-close>Đến cổng ✨</button></div>`);
 }
 function gate(){
   if(!S.flames[S.chapter])return toast('🔒 Cổng còn khóa. Hãy thắp ngọn lửa chân lý ở bàn thờ trước.');
-  if(S.chapter<6){loadChapter(S.chapter+1);return}
+  if(S.chapter<6){startWarp();return}
   if(flamesCount()<7)return toast('Cổng Ánh Sáng cần đủ bảy ngọn lửa chân lý.');
+  startWarp();
+}
+/* thử thách cuối sau khi bước qua Cổng Ánh Sáng */
+function gateFinal(){
   orderUI({eyebrow:'Thử thách cuối · Cổng Ánh Sáng',title:'Ghép lại Lời Chúa',q:'Bảy mảnh cuộn sách con thu thập là một câu Lời Chúa. Hãy ghép chúng theo đúng thứ tự.',items:VERSE,hint:'Câu này ở phần mở đầu Tin Mừng theo thánh Gioan, nói về Ngôi Lời là ánh sáng.',
     onRight:()=>{S.finished=true;S.light=100;save();updateUI();[520,660,780,1040,1320].forEach((f,i)=>setTimeout(()=>tone(f,.3),i*150));ending()},onWrong:m=>{tone(170,.25);fb(`<b class="r">Chưa đúng thứ tự.</b> ${m} Hãy đọc lại câu cho trôi chảy.`)}});
 }

@@ -2,8 +2,13 @@
 /* Lõi đồ họa 3D: bảng màu từng vùng, vật liệu, khởi tạo trình vẽ */
 const HAS3D=typeof THREE!=='undefined';
 const glc=document.getElementById('gl');
+/* Điện thoại cầm dọc: khung game đứng (3:4), chữ trên màn hình to hơn, bản đồ nhỏ gọn hơn */
+const PORTRAIT_MQ=window.matchMedia?matchMedia('(max-width:820px) and (orientation:portrait)'):null,PORTRAIT=!!(PORTRAIT_MQ&&PORTRAIT_MQ.matches);
+const DW=PORTRAIT?480:960,DH=PORTRAIT?640:576,MS=PORTRAIT?4:5;
+glc.width=DW;glc.height=DH;canvas.width=DW*2;canvas.height=DH*2;glc.style.aspectRatio=DW+'/'+DH;document.body.classList.toggle('portrait',PORTRAIT);
 ctx.setTransform(2,0,0,2,0,0);
-const DW=960,DH=576;
+/* xoay máy giữa dọc và ngang thì nạp lại trang cho khung game đúng tỷ lệ (tiến trình đã được lưu) */
+if(PORTRAIT_MQ){const re=()=>{try{save()}catch(e){}location.reload()};PORTRAIT_MQ.addEventListener?PORTRAIT_MQ.addEventListener('change',re):PORTRAIT_MQ.addListener(re)}
 const rng=seed=>{let s=seed|0;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 function R(g,x,y,w,h,col){g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h)}
 function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
@@ -48,7 +53,7 @@ function initGL(){
   renderer.setPixelRatio(Math.min(Q.pr,window.devicePixelRatio||1));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
-  camera=new THREE.PerspectiveCamera(55,DW/DH,.08,200);camT=new THREE.Vector3();_v=new THREE.Vector3();
+  camera=new THREE.PerspectiveCamera(PORTRAIT?66:55,DW/DH,.08,200);camT=new THREE.Vector3();_v=new THREE.Vector3();
   const fit=()=>{const w=glc.clientWidth||960;renderer.setSize(w,w*DH/DW,false)};fit();
   if(window.ResizeObserver)new ResizeObserver(fit).observe(glc);else addEventListener('resize',fit);
   glowTex=canvasTex(128,128,(g)=>{const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.2,'rgba(255,255,255,.6)');gr.addColorStop(.5,'rgba(255,255,255,.15)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)});

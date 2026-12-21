@@ -19,11 +19,11 @@ function drawLabels(){
 function drawLantern2(g,x,y){R(g,x-2,y-3,5,6,'#4a2e10');R(g,x-1,y-2,3,4,'#ffd860');R(g,x,y-1,1,2,'#fffbe0');R(g,x-1,y-4,3,1,'#4a2e10');R(g,x,y-5,1,1,'#4a2e10');R(g,x-2,y+3,5,1,'#2e1c0a')}
 function drawHUD(){
   const c=C(),st=ST();
-  ctx.font='700 21px Lora,Georgia,serif';const w=Math.max(ctx.measureText(c.name).width,90)+40;
+  ctx.font=PORTRAIT?'700 18px Lora,Georgia,serif':'700 21px Lora,Georgia,serif';const w=Math.max(ctx.measureText(c.name).width,90)+40;
   const gr=ctx.createLinearGradient(14,0,14+w,0);gr.addColorStop(0,'rgba(5,12,15,.88)');gr.addColorStop(1,'rgba(5,12,15,.55)');ctx.fillStyle=gr;rrect(ctx,14,14,w,56,10);ctx.fill();ctx.strokeStyle='rgba(214,174,82,.7)';ctx.lineWidth=1.2;ctx.stroke();
   ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle='#e0b85a';ctx.font='600 12px "Be Vietnam Pro",sans-serif';ctx.fillText(`✦ Chương ${S.chapter+1} · ${c.book}`,30,31);
-  ctx.fillStyle='#fff0c4';ctx.font='700 21px Lora,Georgia,serif';ctx.fillText(c.name,30,53);
-  if(mini){const s=5,mx=DW-14-mini.width,my=14;ctx.fillStyle='rgba(5,12,15,.82)';rrect(ctx,mx-7,my-7,mini.width+14,mini.height+14,9);ctx.fill();ctx.strokeStyle='rgba(214,174,82,.7)';ctx.stroke();
+  ctx.fillStyle='#fff0c4';ctx.font=PORTRAIT?'700 18px Lora,Georgia,serif':'700 21px Lora,Georgia,serif';ctx.fillText(c.name,30,53);
+  if(mini){const s=MS,mx=DW-14-mini.width,my=14;ctx.fillStyle='rgba(5,12,15,.82)';rrect(ctx,mx-7,my-7,mini.width+14,mini.height+14,9);ctx.fill();ctx.strokeStyle='rgba(214,174,82,.7)';ctx.stroke();
     ctx.globalAlpha=.9;ctx.drawImage(mini,mx,my);ctx.globalAlpha=1;const blink=Math.sin(T*.15)>0;
     for(const e of ents){const X=mx+e.x/TILE*s,Y=my+e.y/TILE*s;let col=null;
       if(e.kind==='station')col=st.solved[e.key]?'#8fe3bd':(blink?'#ffd760':'#b88a2a');else if(e.kind==='npc')col='#f0e0ff';else if(e.kind==='altar')col=S.flames[S.chapter]?'#ff8a2a':'#8a8278';else if(e.kind==='gate')col=S.flames[S.chapter]?'#fff0a0':'#6a4a2a';else if(e.kind==='marker'&&st.active===e.pk)col='#9fd6ff';
@@ -38,5 +38,5 @@ function drawHUD(){
   for(let i=0;i<7;i++){const fx2=bx+180+i*16,fy=by+29,on=S.flames[i];ctx.fillStyle=on?'#ff8a2a':'#3a4448';ctx.beginPath();ctx.moveTo(fx2,fy-9);ctx.quadraticCurveTo(fx2+6,fy-2,fx2+4,fy+4);ctx.lineTo(fx2-4,fy+4);ctx.quadraticCurveTo(fx2-6,fy-2,fx2,fy-9);ctx.fill();if(on){ctx.fillStyle='#ffe066';ctx.beginPath();ctx.arc(fx2,fy+1,2.4,0,7);ctx.fill()}}
   if(banner>0){if(!paused())banner--;const t=210-banner,al=Math.min(1,t/30,banner/40);if(al>0){ctx.globalAlpha=al;const yy=DH*.4;const bgg=ctx.createLinearGradient(0,yy-60,0,yy+60);bgg.addColorStop(0,'rgba(0,0,0,0)');bgg.addColorStop(.5,'rgba(3,8,10,.78)');bgg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=bgg;ctx.fillRect(0,yy-60,DW,120);
     ctx.textAlign='center';ctx.fillStyle='#e0b85a';ctx.font='600 15px "Be Vietnam Pro",sans-serif';ctx.fillText(`✦  Chương ${S.chapter+1}  ·  ${c.book}  ✦`,DW/2,yy-24);
-    ctx.fillStyle='#fff0c4';ctx.font='700 42px Lora,Georgia,serif';ctx.fillText(c.name,DW/2,yy+14);ctx.strokeStyle='rgba(224,184,90,.7)';ctx.beginPath();ctx.moveTo(DW/2-170,yy+44);ctx.lineTo(DW/2+170,yy+44);ctx.stroke();ctx.globalAlpha=1}}
+    ctx.fillStyle='#fff0c4';ctx.font=`700 ${PORTRAIT?28:42}px Lora,Georgia,serif`;ctx.fillText(c.name,DW/2,yy+14);ctx.strokeStyle='rgba(224,184,90,.7)';ctx.beginPath();ctx.moveTo(DW/2-170,yy+44);ctx.lineTo(DW/2+170,yy+44);ctx.stroke();ctx.globalAlpha=1}}
 }

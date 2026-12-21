@@ -7,8 +7,8 @@
    under: bụi rậm, dương xỉ dưới gốc cây · pebble: sỏi, nấm trên mặt đất · extraShadow: lửa bàn thờ và cổng sáng cũng đổ bóng */
 const QUALITY={
   low:   {name:'Nhẹ',       pr:1,moonShadow:1024,lanternShadow:0,   leaf:[8,6],  rock:[10,7], ring:6, ringNear:.6,  ringFar:.15,liteFrom:2,grass:.35,flow:.5, fx:.5, groundRes:32,wind:0,under:0,pebble:0,extraShadow:0},
-  medium:{name:'Trung bình',pr:2,moonShadow:2048,lanternShadow:512, leaf:[12,8], rock:[14,10],ring:10,ringNear:1,   ringFar:1,  liteFrom:3,grass:1,  flow:1,  fx:1,  groundRes:32,wind:0,under:0,pebble:0,extraShadow:0},
-  high:  {name:'Rất đẹp',   pr:2,moonShadow:4096,lanternShadow:2048,leaf:[16,12],rock:[18,12],ring:15,ringNear:1.2, ringFar:1.7,liteFrom:9,grass:2.8,flow:3,  fx:2.2,groundRes:64,wind:1,under:1,pebble:1,extraShadow:1}
+  medium:{name:'Trung bình',pr:2,moonShadow:2048,lanternShadow:512, leaf:[12,8], rock:[14,10],ring:8, ringNear:1,   ringFar:1,  liteFrom:3,grass:1,  flow:1,  fx:1,  groundRes:32,wind:0,under:0,pebble:0,extraShadow:0},
+  high:  {name:'Rất đẹp',   pr:2,moonShadow:4096,lanternShadow:2048,leaf:[14,10],rock:[18,12],ring:11,ringNear:1.2, ringFar:1.5,liteFrom:9,grass:2.8,flow:3,  fx:2.2,groundRes:64,wind:1,under:1,pebble:1,extraShadow:1}
 };
 const Q_KEY='nguoiGiuAnhSang.quality';
 let QK='medium';try{const q=localStorage.getItem(Q_KEY);if(QUALITY[q])QK=q}catch(e){}

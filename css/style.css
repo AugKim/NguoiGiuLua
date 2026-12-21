@@ -75,6 +75,11 @@ aside{display:grid;gap:12px}
 .flames span{filter:grayscale(1) brightness(.4)}.flames span.on{filter:drop-shadow(0 0 6px #ff9a3a)}
 ul.obj{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:14px;color:var(--mute)}
 ul.obj li.done{color:var(--mint)}
+ul.obj li.bar{height:7px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}
+ul.obj li.bar span{display:block;height:100%;background:linear-gradient(90deg,#d9822a,#ffd36a);transition:width .4s}
+ul.obj .cnt{display:block;font-size:12px;opacity:.75;margin-left:18px}
+ul.obj .sub{font-size:13px;opacity:.85}
+.modal li.more{list-style:none;opacity:.75;font-style:italic}
 .chips{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
 .chips span{background:#132a30;border:1px solid #c9a24a33;border-radius:99px;padding:3px 10px}
 .chips .none{background:none;border:0;padding:0;color:var(--mute)}
@@ -87,3 +92,46 @@ ul.obj li.done{color:var(--mint)}
 .chap button.done b{background:#2f7a57}
 @media(max-width:1000px){main{grid-template-columns:1fr}aside{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
 footer{text-align:center;color:#71858a;font-size:13px;padding:6px 16px 26px}
+
+/* ===== Điện thoại & máy tính bảng nhỏ ===== */
+button,select{touch-action:manipulation}
+.pad,.act,.zoom{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+@media (max-width:820px),(pointer:coarse) and (max-height:520px){
+  header{padding:10px 10px 6px;gap:8px}
+  header h1{font-size:24px}
+  header p{display:none}
+  .hbtns{gap:6px;flex-wrap:nowrap;width:100%}
+  .hbtns>*{flex:1 1 0;min-width:0;min-height:40px;padding:0 8px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gfx{padding:0 4px 0 8px;gap:4px}
+  .gfx .lbl{display:none}
+  .gfx select{flex:1;min-width:0;min-height:30px;font-size:16px}
+  main{padding:0 6px;margin-top:2px;gap:12px}
+  .gamebox{border-radius:10px}
+  /* hàng điều khiển: dòng nhắc ở trên, phím di chuyển bên trái, nút E bên phải */
+  .under{display:grid;grid-template-columns:auto 1fr auto auto;grid-template-areas:"tip tip tip tip" "pad . zoom act";gap:10px;padding:10px 8px 12px}
+  #tip{grid-area:tip;font-size:13px;line-height:1.4}
+  .pad{grid-area:pad;display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,52px);gap:6px}
+  .pad button{min-height:0;height:100%}
+  .zoom{grid-area:zoom;flex-direction:column;align-self:center}
+  .zoom button{min-height:40px;min-width:46px}
+  .act{grid-area:act;display:block;width:78px;height:78px;flex:none;align-self:center;font-size:24px;padding:0}
+  /* hộp thoại câu đố phủ cả màn hình cho dễ đọc, dễ bấm */
+  .overlay{position:fixed;z-index:60;padding:12px}
+  .modal{padding:18px 16px}
+  #toast{bottom:12px;font-size:13px}
+}
+/* điện thoại cầm ngang: khung game vừa chiều cao màn hình */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){
+  header{padding:6px 10px 4px}
+  header h1{display:none}
+  .hbtns>*{min-height:36px}
+  main{grid-template-columns:1fr}
+  section{position:relative;max-width:calc((100svh - 60px)*960/576);margin:0 auto;width:100%}
+  /* phím điều khiển nằm đè lên góc dưới khung game */
+  .under{position:absolute;left:0;right:0;bottom:12%;background:none;border:0;pointer-events:none;grid-template-areas:"pad . zoom act";padding:8px 10px}
+  .under>*{pointer-events:auto}
+  #tip{display:none}
+  .pad button,.zoom button{background:#0e2429cc}
+  .pad{grid-template-columns:repeat(3,50px);grid-template-rows:repeat(2,46px)}
+  .act{width:68px;height:68px}
+}

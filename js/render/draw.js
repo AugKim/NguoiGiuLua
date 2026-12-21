@@ -30,7 +30,7 @@ function draw(){
   const fd=lit?cfg.fogLit:cfg.fog*(1-fc*.03);scene.fog.density+=(fd-scene.fog.density)*.04;
   if(starL)starL.intensity=1.4+Math.sin(T*.07)*.2;
   windU.value=T/60;{const sh=!!Q.extraShadow&&lit;if(altarL&&altarL.castShadow!==sh){altarL.castShadow=sh;gateL.castShadow=sh}}if(waterMat&&waterMat.map){waterMat.map.offset.x=(T*.0015)%1;waterMat.map.offset.y=(T*.0009)%1}
-  stepFX();if(lightning>0)lightning-=.04;
+  stepFX();if(lightning>0)lightning-=.04;if(warp)warpFx3D();
   // máy quay
   updateCamera(hx,hz);if(skyG)skyG.position.copy(camera.position);
   moon.position.set(hx-5,14,hz+6);moon.target.position.set(hx,0,hz);moon.target.updateMatrixWorld();
@@ -38,8 +38,8 @@ function draw(){
   // lớp phủ
   ctx.drawImage(vign,0,0);
   if(lightning>0){ctx.fillStyle=`rgba(220,235,255,${lightning*.25})`;ctx.fillRect(0,0,DW,DH)}
-  drawLabels();drawHUD();
+  drawLabels();drawHUD();if(warp)warpOverlay();
   if(flash>0){ctx.fillStyle=`rgba(255,50,40,${flash/50})`;ctx.fillRect(0,0,DW,DH)}
-  if(fade>0){ctx.fillStyle=`rgba(0,0,0,${fade})`;ctx.fillRect(0,0,DW,DH);fade-=.03}
+  if(fade>0){ctx.fillStyle=`rgba(${fadeCol},${fade})`;ctx.fillRect(0,0,DW,DH);fade-=fadeCol==='0,0,0'?.03:.016;if(fade<=0)fadeCol='0,0,0'}
 }
 if(HAS3D)initGL();
