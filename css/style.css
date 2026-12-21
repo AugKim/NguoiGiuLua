@@ -1,0 +1,89 @@
+/* Người Giữ Ánh Sáng — giao diện */
+
+/* ===== Nền chung, chữ, nút ===== */
+:root{color-scheme:dark;--bg:#050e12;--panel:#0c1d22;--line:#c9a24a3d;--ink:#f3ead2;--mute:#a7b6b2;--gold:#e8c06a;--gold2:#fff0c4;--mint:#8fe3bd;--rose:#ff8f86}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:clip;background:radial-gradient(1100px 520px at 50% -160px,#163a3f 0%,transparent 70%),linear-gradient(#071317,#03080b)}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.15}
+button{font:inherit;cursor:pointer;border:1px solid #c9a24a66;border-radius:10px;padding:10px 16px;min-height:44px;color:var(--ink);background:linear-gradient(#173239,#0e2429);box-shadow:0 2px 0 #00000066}
+button:hover{border-color:var(--gold);filter:brightness(1.12)}button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.primary{background:linear-gradient(#ffe394,#d6a23c);color:#2a1a06;border-color:#fff0b8;font-weight:800;box-shadow:0 2px 0 #7a5418,0 0 22px #ffd06a3a}
+button:disabled{cursor:default;filter:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Đầu trang ===== */
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px clamp(14px,3vw,30px) 10px;max-width:1340px;margin:0 auto}
+header h1{margin:0;font-size:clamp(26px,3.6vw,42px);background:linear-gradient(#fff4cf,#e2ae4a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 30px #ffcf6a22}
+header p{margin:2px 0 0;color:var(--mute);font-size:14px}
+header p b{color:var(--gold);font-weight:600}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.gfx{display:flex;align-items:center;gap:8px;border:1px solid #c9a24a66;border-radius:10px;padding:0 6px 0 12px;min-height:44px;background:linear-gradient(#173239,#0e2429);font-size:15px}
+.gfx select{font:inherit;color:var(--ink);background:#0b1f24;border:1px solid #c9a24a44;border-radius:8px;min-height:34px;padding:0 6px;cursor:pointer}
+.gfx select:focus-visible{outline:3px solid var(--gold)}
+
+/* ===== Khung game, hộp thoại, câu đố ===== */
+main{max-width:1340px;margin:6px auto 16px;padding:0 clamp(10px,2vw,24px);display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}
+.gamebox{position:relative;border-radius:14px;overflow:hidden;background:#020507;border:2px solid #c9a24a88;box-shadow:0 0 0 5px #08161a,0 0 0 6px #c9a24a33,0 30px 80px #000d}
+#gl{cursor:grab;display:block;width:100%;height:auto;aspect-ratio:960/576;touch-action:none;background:#05090c}
+#gl.drag{cursor:grabbing}
+#world{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.zoom{display:flex;gap:6px}.zoom button{min-width:44px;padding:0 10px;font-size:18px}
+.overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#02080bb8,#020609e8);padding:14px;overflow:auto}
+.overlay.show{display:flex}
+.overlay.title{justify-content:flex-end;background:linear-gradient(90deg,#0000 30%,#020609cc 70%),url("../img/title.jpg") center/cover}
+.modal{position:relative;width:min(610px,100%);max-height:100%;overflow:auto;background:linear-gradient(180deg,#10262cf4,#08171bf7);border:1px solid #c9a24aa8;border-radius:14px;padding:22px 24px;box-shadow:inset 0 0 0 4px #08161a,inset 0 0 0 5px #c9a24a3a,0 22px 70px #000e;outline:none}
+.modal::before,.modal::after{content:"✦";position:absolute;top:8px;color:var(--gold);font-size:13px;opacity:.8}
+.modal::before{left:12px}.modal::after{right:12px}
+.overlay.title .modal{width:min(470px,100%);background:linear-gradient(180deg,#071216d9,#050d10ee);margin-right:clamp(0px,3vw,30px)}
+.modal h2{margin:4px 0 10px;font-size:clamp(23px,3vw,32px);color:var(--gold2)}
+.overlay.title .modal h2{font-size:clamp(28px,4vw,42px);background:linear-gradient(#fff6d8,#e2ae4a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.modal p{margin:8px 0;color:#dfe8e6}
+.modal ul{margin:6px 0;padding-left:20px;color:#dfe8e6}
+.eyebrow{color:var(--gold);font-size:13px;font-weight:800}
+.ref{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:99px;background:#e8c06a1f;border:1px solid #e8c06a55;color:var(--gold2);font-weight:600;font-size:14px}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opts button{text-align:left;background:linear-gradient(#132b31,#0d2025);border-color:#c9a24a44}
+.opts button.ok{border-color:var(--mint);background:#164435}
+.opts button.bad{border-color:var(--rose);background:#4b2529;opacity:.75}
+.opts button.sel{border-color:var(--gold);background:linear-gradient(#4f4016,#3a2f10)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.fb{min-height:24px;margin:8px 0;color:var(--mute)}
+.fb b.g{color:var(--mint)}.fb b.r{color:var(--rose)}
+.seq{display:grid;gap:6px;margin:10px 0;padding:10px;border:1px dashed #c9a24a66;border-radius:12px;min-height:56px;background:#05100f55}
+.seq button{text-align:left;background:linear-gradient(#24402a,#1a3020);border-color:#9de5c255}
+.seq .empty{color:var(--mute);font-size:14px}
+.say{display:flex;gap:14px;align-items:flex-start}
+.say .face{font-size:38px;line-height:1;width:60px;height:60px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(#2a4a50,#0b1c20);border:2px solid #c9a24a88;flex:none}
+.say .who{font-family:Lora,Georgia,serif;font-weight:700;font-size:19px;color:var(--gold)}
+.modal .verse,.verse{font-family:Lora,Georgia,serif;font-style:italic;font-size:clamp(18px,2.5vw,23px);color:#3a2812;margin:12px 0;padding:14px 18px;border-radius:6px;background:linear-gradient(#f6e9c6,#e4cf9e);box-shadow:inset 0 0 22px #a8803e88,0 4px 14px #0008}
+#toast{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);max-width:88%;background:#071419ee;border:1px solid #c9a24a88;padding:9px 16px;border-radius:10px;font-size:14px;pointer-events:none;opacity:0;transition:opacity .25s;text-align:center;box-shadow:0 8px 24px #000a}
+.under{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 14px;background:linear-gradient(#0a1a1f,#071216);border-top:1px solid #c9a24a44}
+#tip{color:var(--mute);font-size:14px}
+.pad{display:none;grid-template-columns:repeat(3,52px);gap:6px}
+.pad button{padding:0;font-size:20px}
+.act{display:none;width:64px;height:64px;border-radius:50%;font-weight:800;background:linear-gradient(#ffe394,#d6a23c);color:#2a1a06}
+@media (pointer:coarse),(max-width:820px){.pad{display:grid}.act{display:block}}
+
+/* ===== Cột bên phải, chân trang ===== */
+aside{display:grid;gap:12px}
+.panel{background:linear-gradient(#0e2328,#091619);border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;box-shadow:inset 0 1px 0 #ffffff0d}
+.panel h3{margin:0 0 10px;padding-bottom:7px;font-size:17px;color:var(--gold2);border-bottom:1px solid #c9a24a33}
+.bar{height:12px;background:#1b2b30;border-radius:99px;overflow:hidden;border:1px solid #c9a24a44}
+.bar span{display:block;height:100%;width:50%;background:linear-gradient(90deg,#d9822a,#ffd36a,#fff4c0);box-shadow:0 0 12px #ffcf6a;transition:width .4s}
+.stat{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-top:6px}
+.flames{display:flex;gap:4px;font-size:24px;flex-wrap:wrap}
+.flames span{filter:grayscale(1) brightness(.4)}.flames span.on{filter:drop-shadow(0 0 6px #ff9a3a)}
+ul.obj{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:14px;color:var(--mute)}
+ul.obj li.done{color:var(--mint)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.chips span{background:#132a30;border:1px solid #c9a24a33;border-radius:99px;padding:3px 10px}
+.chips .none{background:none;border:0;padding:0;color:var(--mute)}
+.frag{font-family:Lora,Georgia,serif;font-style:italic;color:#3a2812;background:linear-gradient(#f6e9c6,#e4cf9e)!important;border-color:#a8803e!important}
+.chap{display:grid;gap:5px}
+.chap button{display:flex;gap:8px;align-items:center;text-align:left;padding:6px 10px;min-height:40px;font-size:14px}
+.chap button.cur{border-color:var(--gold);box-shadow:0 0 12px #e8c06a33}
+.chap button:disabled{opacity:.42}
+.chap b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#22404a;font-size:12px;flex:none}
+.chap button.done b{background:#2f7a57}
+@media(max-width:1000px){main{grid-template-columns:1fr}aside{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+footer{text-align:center;color:#71858a;font-size:13px;padding:6px 16px 26px}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Người Giữ Ánh Sáng — Hành Trình Lời Chúa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div><h1>🕯 Người Giữ Ánh Sáng</h1><p><b>Hành Trình Lời Chúa</b> · phiêu lưu – giải đố – khám phá qua bảy vùng đất Kinh Thánh</p></div>
+  <div class="hbtns"><label class="gfx" title="Chọn mức đồ họa">🎨 Đồ họa <select id="gfx" aria-label="Mức đồ họa"><option value="low">Nhẹ</option><option value="medium">Trung bình</option><option value="high">Rất đẹp</option></select></label><button id="soundBtn">🔈 Âm thanh: tắt</button><button id="menuBtn">☰ Màn hình chính</button></div>
+</header>
+
+<main>
+<section>
+  <div class="gamebox">
+    <canvas id="gl" width="960" height="576" aria-label="Thế giới 3D của trò chơi"></canvas>
+    <canvas id="world" width="1920" height="1152" aria-hidden="true"></canvas>
+    <div id="overlay" class="overlay"></div>
+    <div id="toast"></div>
+  </div>
+  <div class="under">
+    <div class="pad" aria-label="Phím di chuyển">
+      <span></span><button data-dir="KeyW" aria-label="Tiến">▲</button><span></span>
+      <button data-dir="KeyA" aria-label="Bước sang trái">◀</button><button data-dir="KeyS" aria-label="Lùi">▼</button><button data-dir="KeyD" aria-label="Bước sang phải">▶</button>
+    </div>
+    <div id="tip">W/S tiến lùi · A/D bước ngang · kéo chuột hoặc ← → để xoay máy quay · E để tương tác</div>
+    <div class="zoom"><button id="zin" aria-label="Kéo máy quay lại gần" title="Lại gần (phím +)">＋</button><button id="zout" aria-label="Đẩy máy quay ra xa" title="Ra xa (phím −)">－</button></div>
+    <button class="act" id="actBtn" aria-label="Tương tác">E</button>
+  </div>
+</section>
+
+<aside>
+  <div class="panel"><h3>🕯 Ngọn đèn</h3><div class="bar"><span id="lightBar"></span></div><div class="stat"><span>Độ sáng</span><b id="lightText"></b></div><div class="stat"><span>Trả lời đúng / sai</span><b id="statText"></b></div></div>
+  <div class="panel"><h3>🔥 Ngọn lửa chân lý</h3><div class="flames" id="flames"></div></div>
+  <div class="panel"><h3>🎯 Nhiệm vụ chương</h3><ul class="obj" id="objectives"></ul></div>
+  <div class="panel"><h3>🎒 Túi đồ</h3><div class="chips" id="inv"></div></div>
+  <div class="panel"><h3>📜 Mảnh cuộn sách</h3><div class="chips" id="frags"></div></div>
+  <div class="panel"><h3>🗺 Hành trình</h3><div class="chap" id="chapters"></div></div>
+</aside>
+</main>
+<footer>Game HTML độc lập · đồ họa 3D dựng bằng code · tiến trình được lưu trên trình duyệt này · Tên riêng theo lối phiên âm Công giáo Việt Nam; hãy đọc đoạn Kinh Thánh được dẫn để suy niệm sâu hơn.</footer>
+
+<!-- Thứ tự nạp quan trọng: dữ liệu → trạng thái → đồ họa → luật chơi → khởi động -->
+<script src="js/lib/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/chapters/1-vuon-khoi-nguyen.js"></script>
+<script src="js/chapters/2-sa-mac-loi-goi.js"></script>
+<script src="js/chapters/3-thung-lung-nguoi-khong-lo.js"></script>
+<script src="js/chapters/4-hang-su-tu.js"></script>
+<script src="js/chapters/5-ngoi-sao-belem.js"></script>
+<script src="js/chapters/6-bien-ho-trong-bao.js"></script>
+<script src="js/chapters/7-thanh-anh-sang.js"></script>
+<script src="js/state.js"></script>
+<script src="js/render/quality.js"></script>
+<script src="js/render/core.js"></script>
+<script src="js/render/world.js"></script>
+<script src="js/render/models.js"></script>
+<script src="js/render/effects.js"></script>
+<script src="js/render/camera.js"></script>
+<script src="js/render/scene.js"></script>
+<script src="js/render/hud.js"></script>
+<script src="js/render/draw.js"></script>
+<script src="js/update.js"></script>
+<script src="js/puzzles.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
